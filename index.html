@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Nexus Super App</title>
+</head>
+<body class="bg-[#0f172a] text-white font-sans selection:bg-blue-500/30">
+    <div class="p-5 max-w-md mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <p class="text-slate-400 text-sm">Welcome back,</p>
+                <h1 id="user-name" class="text-2xl font-bold">Explorer</h1>
+            </div>
+            <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-blue-500 to-emerald-400 p-[2px]">
+                <div class="h-full w-full bg-[#0f172a] rounded-2xl flex items-center justify-center font-bold text-lg">N</div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl p-6 shadow-xl mb-8">
+            <p class="text-blue-100 text-xs uppercase tracking-widest mb-1">Nexus Balance</p>
+            <h2 class="text-3xl font-bold mb-4">₹0.00</h2>
+            <div class="flex gap-3">
+                <button class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-xl text-sm backdrop-blur-md transition">Add Cash</button>
+                <button class="bg-white text-blue-900 px-4 py-2 rounded-xl text-sm font-bold shadow-lg transition">History</button>
+            </div>
+        </div>
+
+        <h3 class="text-lg font-semibold mb-4 text-slate-200">Main Services</h3>
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <button onclick="handleService('Grocery')" class="bg-slate-800/50 border border-slate-700 p-5 rounded-3xl hover:bg-slate-800 transition flex flex-col items-center gap-3">
+                <span class="text-3xl">🛒</span>
+                <span class="text-sm font-medium">Groceries</span>
+            </button>
+            <button onclick="handleService('Healthcare')" class="bg-slate-800/50 border border-slate-700 p-5 rounded-3xl hover:bg-slate-800 transition flex flex-col items-center gap-3">
+                <span class="text-3xl">🩺</span>
+                <span class="text-sm font-medium">Doctors</span>
+            </button>
+            <button onclick="handleService('Repairs')" class="bg-slate-800/50 border border-slate-700 p-5 rounded-3xl hover:bg-slate-800 transition flex flex-col items-center gap-3">
+                <span class="text-3xl">🛠️</span>
+                <span class="text-sm font-medium">Home Fix</span>
+            </button>
+            <button onclick="handleService('Payments')" class="bg-slate-800/50 border border-slate-700 p-5 rounded-3xl hover:bg-slate-800 transition flex flex-col items-center gap-3">
+                <span class="text-3xl">💸</span>
+                <span class="text-sm font-medium">Bill Pay</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        tg.enableClosingConfirmation();
+
+        // Set User Name from Telegram
+        const user = tg.initDataUnsafe?.user;
+        if (user) {
+            document.getElementById('user-name').innerText = user.first_name;
+        }
+
+        function handleService(name) {
+            tg.HapticFeedback.impactOccurred('medium');
+            tg.showPopup({
+                title: 'Nexus ' + name,
+                message: 'Connecting to local ' + name + ' partners...',
+                buttons: [{type: 'close'}]
+            });
+        }
+    </script>
+</body>
+</html>
